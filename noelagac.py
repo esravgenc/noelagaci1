@@ -1,19 +1,3 @@
-"""
-Kar tanesi - Noel sahnesi (profesyonel görünümlü sürüm)
-
-Neler değişti?
-  * Her şey 3x süper-örnekleme ile çizilip küçültülüyor -> pürüzsüz (anti-aliased) kenarlar
-  * Gökyüzü: gradyan + dithering (bantlanma yok), ay, ince bulutlar, parıldayan yıldızlar
-  * Arka planda uzak tepeler ve çam ormanı silüetleri, ay ışığıyla aydınlanmış kar zemini
-  * Noel ağacı: ışığa göre gölgelenen katlar, iğne yaprak dokusu, üst katın alt kata gölgesi,
-    dallar üzerinde kar, altın süs ipi, toplar, yıldız ve yumuşak "glow" ile yanıp sönen ışıklar
-  * Sokak lambası: demir direk, camlı fener, çatıda kar, titreyen halo, hacimli ışık konisi,
-    zeminde ışık havuzu
-  * Kar: 3 derinlik katmanı (uzak / orta / yakın bokeh), rüzgar, kristal tanecikler,
-    lambanın ışığına girince sıcak renge dönen taneler, zeminde parıltılar
-  * Vinyet ve final sahnesinde yavaşça dönen, hale (halo) veren kar kristali
-"""
-
 import math
 import random
 import sys
@@ -48,7 +32,6 @@ PINE_DARK = (5, 22, 20)
 PINE_LIGHT = (58, 126, 92)
 
 
-# --------------------------------------------------------------------------- yardımcılar
 def clamp(v, lo=0.0, hi=1.0):
     return max(lo, min(hi, v))
 
@@ -162,7 +145,6 @@ class SS:
         s = self.s
         pygame.draw.rect(self.surf, color, (int(x * s), int(y * s), max(1, int(w * s)), max(1, int(h * s))))
 
-    # --- yarı saydam şekiller (pygame.draw alfa'yı karıştırmaz, o yüzden geçici yüzey)
     def _tmp(self, P, pad=3):
         x0 = int(min(p[0] for p in P)) - pad
         y0 = int(min(p[1] for p in P)) - pad
